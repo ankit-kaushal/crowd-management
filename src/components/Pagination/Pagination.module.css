@@ -1,0 +1,21 @@
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.number, .arrow, .gap {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 6px;
+}
+
+.number, .arrow { transition: background 0.15s; }
+.number:hover:not(:disabled), .arrow:hover:not(:disabled) { background: #e8f1f1; }
+
+.number { border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; }
+.current { font-weight: 600; border-bottom-color: var(--brand); }
+.arrow { font-size: 1.4rem; }

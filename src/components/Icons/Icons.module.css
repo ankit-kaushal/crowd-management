@@ -1,0 +1,12 @@
+.up { color: var(--good); }
+.down { color: var(--danger); }
+
+.network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: #5eead4;
+  stroke-opacity: 0.12;
+}

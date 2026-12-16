@@ -1,0 +1,15 @@
+.chart { position: relative; height: 208px; }
+
+.centre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+.centre b { font-size: 1.15rem; }
+
+.list { display: grid; gap: 8px; margin-top: 16px; }
+.list li { display: flex; align-items: center; gap: 8px; }

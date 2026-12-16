@@ -1,0 +1,19 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.wrapper:hover { border-color: var(--brand); }
+.wrapper:focus-within { border-color: var(--brand); }
+
+.select {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  cursor: pointer;
+}
