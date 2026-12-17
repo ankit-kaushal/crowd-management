@@ -7,7 +7,7 @@
   padding: 24px;
   background:
     linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.45)),
-    url('/login-bg.jpg') center / cover,
+    url('/login-bg.webp') center / cover,
     linear-gradient(135deg, #3f4a4b, #1f2627);
 }
 
