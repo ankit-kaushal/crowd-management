@@ -55,7 +55,10 @@ export function RealtimeProvider({ siteId, children }: { siteId: string; childre
       return () => clearInterval(timer);
     }
 
-    const socket = io({ auth: { token: tokenStore.get() } });
+    const socketOrigin = import.meta.env.PROD ? import.meta.env.VITE_API_ORIGIN : undefined;
+    const socket = socketOrigin
+      ? io(socketOrigin, { auth: { token: tokenStore.get() } })
+      : io({ auth: { token: tokenStore.get() } });
 
     function isOtherSite(data: { siteId?: string }) {
       return data?.siteId !== undefined && data.siteId !== siteId;
@@ -66,7 +69,10 @@ export function RealtimeProvider({ siteId, children }: { siteId: string; childre
     socket.on('connect_error', () => setStatus('offline'));
 
     socket.on(socketEvents.alert, (data) => {
-      if (!isOtherSite(data)) addAlert(parseAlert(data));
+      if (isOtherSite(data)) return;
+      try {
+        addAlert(parseAlert(data));
+      } catch {}
     });
 
     socket.on(socketEvents.liveOccupancy, (data) => {

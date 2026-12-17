@@ -44,7 +44,7 @@ export default function Dashboard() {
   const lastPoint = points[points.length - 1];
   const yesterdayLast = occupancyBefore.data?.[occupancyBefore.data.length - 1];
 
-  const currentOccupancy = isToday ? liveCount : (lastPoint?.value ?? null);
+  const currentOccupancy = isToday ? (liveCount ?? lastPoint?.value ?? null) : (lastPoint?.value ?? null);
   const occupancyLoading = isToday ? liveCount === null && occupancy.isPending : occupancy.isPending;
 
   const male = demographics.data?.male ?? 0;
@@ -65,6 +65,7 @@ export default function Dashboard() {
             value={currentOccupancy === null ? '--' : currentOccupancy.toLocaleString()}
             change={percentChange(currentOccupancy, yesterdayLast?.value)}
             loading={occupancyLoading}
+            failed={isToday ? liveCount === null && occupancy.isError : occupancy.isError}
           />
           <StatCard
             label={t(isToday ? "Today's Footfall" : 'Footfall')}
